@@ -1,0 +1,49 @@
+{
+  "structure": {
+    "entry_id": "1UBQ",
+    "n_models": 1,
+    "chains": {
+      "A": {
+        "standard_amino_acids": 76,
+        "water_molecules": 58,
+        "other_hetero_residues": 0,
+        "atoms": 660
+      }
+    },
+    "total_standard_residues": 76,
+    "total_atoms": 660,
+    "total_waters": 58,
+    "total_hetero_residues": 0
+  },
+  "composition": {
+    "LEU": 9,
+    "ILE": 7,
+    "LYS": 7,
+    "THR": 7,
+    "GLN": 6,
+    "GLY": 6,
+    "GLU": 6,
+    "ASP": 5,
+    "VAL": 4,
+    "ARG": 4,
+    "PRO": 3,
+    "SER": 3,
+    "PHE": 2,
+    "ASN": 2,
+    "ALA": 2,
+    "MET": 1,
+    "TYR": 1,
+    "HIS": 1
+  },
+  "geometry": {
+    "n_ca_atoms": 76,
+    "mean_consecutive_ca_distance_angstrom": 3.8092858859182024,
+    "std_consecutive_ca_distance_angstrom": 0.020177631761653637,
+    "expected_ca_ca_distance_angstrom": 3.8,
+    "chain_breaks_detected": 0,
+    "radius_of_gyration_angstrom": 12.039830751639075,
+    "max_ca_ca_distance_angstrom": 37.06348427532658
+  },
+  "source_file": "pdb1ubq.ent",
+  "format": "pdb"
+}

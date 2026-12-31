@@ -1,0 +1,12 @@
+                                precision    recall  f1-score   support
+
+PF00069_CL0016_Pkinase_Ser_Thr     0.9634    0.9634    0.9634        82
+       PF00083_CL0015_Sugar_tr     0.9759    1.0000    0.9878        81
+      PF00106_CL0063_adh_short     0.9615    0.9259    0.9434        81
+          PF07690_CL0015_MFS_1     1.0000    0.9753    0.9875        81
+         PF07714_CL0016_PK_Tyr     0.9634    0.9634    0.9634        82
+   PF13561_CL0063_adh_short_C2     0.9294    0.9634    0.9461        82
+
+                      accuracy                         0.9652       489
+                     macro avg     0.9656    0.9652    0.9653       489
+                  weighted avg     0.9655    0.9652    0.9652       489

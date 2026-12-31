@@ -1,0 +1,12 @@
+                               precision    recall  f1-score   support
+
+ PF00001_7tm_1_rhodopsin_GPCR     1.0000    1.0000    1.0000       100
+      PF00005_ABC_transporter     1.0000    1.0000    1.0000       100
+               PF00042_Globin     1.0000    1.0000    1.0000       100
+PF00069_Protein_kinase_domain     1.0000    1.0000    1.0000       100
+                PF00076_RRM_1     1.0000    1.0000    1.0000       100
+        PF00106_adh_short_SDR     1.0000    1.0000    1.0000       100
+
+                     accuracy                         1.0000       600
+                    macro avg     1.0000    1.0000    1.0000       600
+                 weighted avg     1.0000    1.0000    1.0000       600

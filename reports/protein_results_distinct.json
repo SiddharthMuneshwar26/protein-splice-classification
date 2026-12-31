@@ -1,0 +1,549 @@
+{
+  "family_set": "distinct",
+  "families": {
+    "PF00042": "Globin",
+    "PF00069": "Protein_kinase_domain",
+    "PF00001": "7tm_1_rhodopsin_GPCR",
+    "PF00076": "RRM_1",
+    "PF00005": "ABC_transporter",
+    "PF00106": "adh_short_SDR"
+  },
+  "n_sequences": 3000,
+  "classes": [
+    "PF00001_7tm_1_rhodopsin_GPCR",
+    "PF00005_ABC_transporter",
+    "PF00042_Globin",
+    "PF00069_Protein_kinase_domain",
+    "PF00076_RRM_1",
+    "PF00106_adh_short_SDR"
+  ],
+  "device": "cuda",
+  "seed": 1337,
+  "qc": {
+    "input_count": 11659,
+    "dropped_too_short": 0,
+    "dropped_too_long": 0,
+    "dropped_ambiguous": 56,
+    "dropped_low_quality": 0,
+    "dropped_duplicate": 852,
+    "dropped_multi_label": 3,
+    "output_count": 3000,
+    "notes": [
+      "Subsampled to 500 sequences per family (balanced to the smallest family), seed=1337."
+    ],
+    "total_dropped": 8659
+  },
+  "esm_model": "facebook/esm2_t12_35M_UR50D",
+  "embedding_dim": 480,
+  "learning_curve": {
+    "train_sizes_per_class": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      250
+    ],
+    "n_repeats": 5,
+    "esm2_logreg": {
+      "5": {
+        "mean_macro_f1": 0.9846732684660946,
+        "std_macro_f1": 0.0037008308841344458,
+        "scores": [
+          0.9850729697847441,
+          0.9833066239316239,
+          0.9883243252260367,
+          0.9883071949895195,
+          0.9783552283985485
+        ]
+      },
+      "10": {
+        "mean_macro_f1": 0.9836514172661515,
+        "std_macro_f1": 0.004156135783799075,
+        "scores": [
+          0.9866826707796408,
+          0.9766176996033299,
+          0.9883323332333234,
+          0.9849802019263315,
+          0.9816441807881321
+        ]
+      },
+      "25": {
+        "mean_macro_f1": 0.9950079609854112,
+        "std_macro_f1": 0.002351478590892384,
+        "scores": [
+          0.9933332083302083,
+          0.9966747931074514,
+          0.9950081264407848,
+          0.998333291665625,
+          0.9916903853829863
+        ]
+      },
+      "50": {
+        "mean_macro_f1": 0.997668258620657,
+        "std_macro_f1": 0.0008144999067825979,
+        "scores": [
+          0.998333291665625,
+          0.9966666249989583,
+          0.9966747931074514,
+          0.998333291665625,
+          0.998333291665625
+        ]
+      },
+      "100": {
+        "mean_macro_f1": 0.9986666333325,
+        "std_macro_f1": 0.0006666833337499955,
+        "scores": [
+          0.998333291665625,
+          0.998333291665625,
+          1.0,
+          0.998333291665625,
+          0.998333291665625
+        ]
+      },
+      "250": {
+        "mean_macro_f1": 0.9986666333324999,
+        "std_macro_f1": 0.0006666833337499956,
+        "scores": [
+          0.998333291665625,
+          0.998333291665625,
+          0.998333291665625,
+          1.0,
+          0.998333291665625
+        ]
+      }
+    },
+    "kmer_tfidf_logreg": {
+      "5": {
+        "mean_macro_f1": 0.82029209354282,
+        "std_macro_f1": 0.03643455636795561,
+        "scores": [
+          0.813468699895261,
+          0.8243471399609152,
+          0.8391591819851453,
+          0.7570665023983878,
+          0.8674189434743907
+        ]
+      },
+      "10": {
+        "mean_macro_f1": 0.8987838401316143,
+        "std_macro_f1": 0.03278750294329913,
+        "scores": [
+          0.9438610793541572,
+          0.9284294262223695,
+          0.8539296068713528,
+          0.8820726312326984,
+          0.885626456977493
+        ]
+      },
+      "25": {
+        "mean_macro_f1": 0.9447046340450133,
+        "std_macro_f1": 0.013636848497376662,
+        "scores": [
+          0.9366626615132473,
+          0.9323537795075795,
+          0.934455392833167,
+          0.9517164523679406,
+          0.9683348840031315
+        ]
+      },
+      "50": {
+        "mean_macro_f1": 0.9633455557359852,
+        "std_macro_f1": 0.009909251759478042,
+        "scores": [
+          0.9600731331322768,
+          0.973374522967977,
+          0.963206932664271,
+          0.9734111932601824,
+          0.9466619966552187
+        ]
+      },
+      "100": {
+        "mean_macro_f1": 0.9749730235236003,
+        "std_macro_f1": 0.006945431917086743,
+        "scores": [
+          0.9799929370843841,
+          0.9682919494899962,
+          0.9850142788287043,
+          0.9665747082112283,
+          0.9749912440036882
+        ]
+      },
+      "250": {
+        "mean_macro_f1": 0.9893516586358967,
+        "std_macro_f1": 0.002491427163317215,
+        "scores": [
+          0.9883553088865956,
+          0.9850227968876416,
+          0.9900156744226872,
+          0.9916822564912794,
+          0.9916822564912794
+        ]
+      }
+    }
+  },
+  "projection_stats": {
+    "pca_explained_variance_first2": 0.3213534653186798,
+    "pca_components_for_90pct": 32,
+    "umap": "ok"
+  },
+  "random_split": {
+    "regime": "random",
+    "split": {
+      "train": 2040,
+      "val": 360,
+      "test": 600
+    },
+    "esm2_logreg": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "macro_roc_auc_ovr": 1.0,
+      "per_family_roc_auc": {
+        "PF00001_7tm_1_rhodopsin_GPCR": 1.0,
+        "PF00005_ABC_transporter": 1.0,
+        "PF00042_Globin": 1.0,
+        "PF00069_Protein_kinase_domain": 1.0,
+        "PF00076_RRM_1": 1.0,
+        "PF00106_adh_short_SDR": 1.0
+      }
+    },
+    "confusion_matrix_esm2_logreg": [
+      [
+        100,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        100,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        100,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        100,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        100
+      ]
+    ],
+    "esm2_mlp": {
+      "accuracy": 0.9966666666666667,
+      "macro_f1": 0.9966666249989583,
+      "weighted_f1": 0.9966666249989583,
+      "macro_roc_auc_ovr": 0.9999966666666666,
+      "per_family_roc_auc": {
+        "PF00001_7tm_1_rhodopsin_GPCR": 1.0,
+        "PF00005_ABC_transporter": 1.0,
+        "PF00042_Globin": 1.0,
+        "PF00069_Protein_kinase_domain": 0.99998,
+        "PF00076_RRM_1": 1.0,
+        "PF00106_adh_short_SDR": 1.0
+      },
+      "epochs_run": 69,
+      "best_val_loss": 1.202625389851164e-05
+    },
+    "confusion_matrix_esm2_mlp": [
+      [
+        100,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        100,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        99,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        100,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        99
+      ]
+    ],
+    "kmer_tfidf_logreg": {
+      "accuracy": 0.9766666666666667,
+      "macro_f1": 0.9766337584795974,
+      "weighted_f1": 0.9766337584795977,
+      "macro_roc_auc_ovr": 0.9994266666666666,
+      "per_family_roc_auc": {
+        "PF00001_7tm_1_rhodopsin_GPCR": 1.0,
+        "PF00005_ABC_transporter": 0.99992,
+        "PF00042_Globin": 0.9998199999999999,
+        "PF00069_Protein_kinase_domain": 0.9979800000000001,
+        "PF00076_RRM_1": 0.9998,
+        "PF00106_adh_short_SDR": 0.99904
+      },
+      "n_features": 7989,
+      "k": 3
+    },
+    "leakage": {
+      "kmer_k": 5,
+      "median_max_jaccard": 0.1364269903529594,
+      "p90_max_jaccard": 0.7729545454545454,
+      "p99_max_jaccard": 0.9630996309963099,
+      "frac_test_with_train_neighbour_above_0.3": 0.36,
+      "frac_test_with_train_neighbour_above_0.5": 0.24166666666666667,
+      "frac_test_with_train_neighbour_above_0.9": 0.04666666666666667
+    }
+  },
+  "homology_split": {
+    "regime": "homology",
+    "split": {
+      "train": 2057,
+      "val": 343,
+      "test": 600
+    },
+    "esm2_logreg": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "macro_roc_auc_ovr": 1.0,
+      "per_family_roc_auc": {
+        "PF00001_7tm_1_rhodopsin_GPCR": 1.0,
+        "PF00005_ABC_transporter": 1.0,
+        "PF00042_Globin": 1.0,
+        "PF00069_Protein_kinase_domain": 1.0,
+        "PF00076_RRM_1": 1.0,
+        "PF00106_adh_short_SDR": 1.0
+      }
+    },
+    "confusion_matrix_esm2_logreg": [
+      [
+        100,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        100,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        100,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        100,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        100
+      ]
+    ],
+    "esm2_mlp": {
+      "accuracy": 0.9983333333333333,
+      "macro_f1": 0.998333291665625,
+      "weighted_f1": 0.9983332916656248,
+      "macro_roc_auc_ovr": 1.0,
+      "per_family_roc_auc": {
+        "PF00001_7tm_1_rhodopsin_GPCR": 1.0,
+        "PF00005_ABC_transporter": 1.0,
+        "PF00042_Globin": 1.0,
+        "PF00069_Protein_kinase_domain": 1.0,
+        "PF00076_RRM_1": 1.0,
+        "PF00106_adh_short_SDR": 1.0
+      },
+      "epochs_run": 65,
+      "best_val_loss": 3.5228970318712527e-06
+    },
+    "confusion_matrix_esm2_mlp": [
+      [
+        100,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        99,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        100,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        100,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        100,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        100
+      ]
+    ],
+    "kmer_tfidf_logreg": {
+      "accuracy": 0.9916666666666667,
+      "macro_f1": 0.9916822564912794,
+      "weighted_f1": 0.9916822564912794,
+      "macro_roc_auc_ovr": 0.9998333333333332,
+      "per_family_roc_auc": {
+        "PF00001_7tm_1_rhodopsin_GPCR": 1.0,
+        "PF00005_ABC_transporter": 1.0,
+        "PF00042_Globin": 1.0,
+        "PF00069_Protein_kinase_domain": 0.99966,
+        "PF00076_RRM_1": 0.99946,
+        "PF00106_adh_short_SDR": 0.99988
+      },
+      "n_features": 7991,
+      "k": 3
+    },
+    "leakage": {
+      "kmer_k": 5,
+      "median_max_jaccard": 0.09550833872782541,
+      "p90_max_jaccard": 0.4001960784313726,
+      "p99_max_jaccard": 0.4712829069336299,
+      "frac_test_with_train_neighbour_above_0.3": 0.225,
+      "frac_test_with_train_neighbour_above_0.5": 0.0,
+      "frac_test_with_train_neighbour_above_0.9": 0.0
+    },
+    "cluster_info": {
+      "n_clusters": 2395,
+      "largest_cluster": 38,
+      "singleton_clusters": 2098,
+      "jaccard_threshold": 0.5,
+      "kmer_k": 5,
+      "class_balance": {
+        "train": [
+          343,
+          343,
+          342,
+          343,
+          343,
+          343
+        ],
+        "val": [
+          57,
+          57,
+          58,
+          57,
+          57,
+          57
+        ],
+        "test": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      }
+    }
+  }
+}

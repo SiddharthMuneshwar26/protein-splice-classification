@@ -1,0 +1,14 @@
+{
+  "input_count": 11659,
+  "dropped_too_short": 0,
+  "dropped_too_long": 0,
+  "dropped_ambiguous": 56,
+  "dropped_low_quality": 0,
+  "dropped_duplicate": 852,
+  "dropped_multi_label": 3,
+  "output_count": 10748,
+  "notes": [
+    "Parsed 6 FASTA files from distinct/"
+  ],
+  "total_dropped": 911
+}

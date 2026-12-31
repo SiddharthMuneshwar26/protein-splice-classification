@@ -1,0 +1,14 @@
+{
+  "input_count": 200,
+  "dropped_too_short": 0,
+  "dropped_too_long": 0,
+  "dropped_ambiguous": 15,
+  "dropped_low_quality": 40,
+  "dropped_duplicate": 0,
+  "dropped_multi_label": 0,
+  "output_count": 145,
+  "notes": [
+    "FASTQ mean-Phred threshold: 25.0"
+  ],
+  "total_dropped": 55
+}
