@@ -1,0 +1,142 @@
+# protein-splice-classification — single source of truth for paths, seeds and hyperparameters.
+# Every script reads this file; nothing is hard-coded in src/.
+
+seed: 1337
+
+paths:
+  data_raw: data/raw
+  data_processed: data/processed
+  data_sample: data/sample
+  cache: data/cache
+  reports: reports
+  figures: reports/figures
+
+# ---------------------------------------------------------------------------
+# Task 1: protein-family classification
+# ---------------------------------------------------------------------------
+protein:
+  # Two family sets, run as two separate tasks.
+  #
+  # `distinct` is the headline task from the CV bullet: six functionally
+  # unrelated families. It turned out to be SATURATED -- ESM-2 + logistic
+  # regression scores macro-F1 1.000 even on a homology-aware split -- so it is
+  # reported as a sanity check, not as evidence of modelling skill.
+  #
+  # `within_clan` is the informative task: four families belonging to just two
+  # Pfam clans, so the model must separate families that are genuine structural
+  # relatives rather than telling a globin from a transporter.
+  #   CL0016 (protein kinase):   PF00069 Ser/Thr kinase vs PF07714 Tyr kinase
+  #   CL0063 (NADP-Rossmann):    PF00106 adh_short   vs PF13561 adh_short_C2
+  #   CL0015 (major facilitator): PF00083 Sugar_tr   vs PF07690 MFS_1
+  family_sets:
+    distinct:
+      PF00042: Globin
+      PF00069: Protein_kinase_domain
+      PF00001: 7tm_1_rhodopsin_GPCR
+      PF00076: RRM_1
+      PF00005: ABC_transporter
+      PF00106: adh_short_SDR
+    within_clan:
+      PF00069: CL0016_Pkinase_Ser_Thr
+      PF07714: CL0016_PK_Tyr
+      PF00106: CL0063_adh_short
+      PF13561: CL0063_adh_short_C2
+      PF00083: CL0015_Sugar_tr
+      PF07690: CL0015_MFS_1
+  default_family_set: distinct
+  max_per_family: 500       # cap applied AFTER QC (the REST stream endpoint
+                            # ignores `size`, so the download is the full set)
+  min_per_family: 100       # abort if a family returns fewer than this
+
+  # Low-data learning curve: the saturated task hides any difference between
+  # ESM-2 and the k-mer baseline. Shrinking the training set is where a
+  # pretrained representation is supposed to pay off, and is the regime that
+  # matters when a company has few labelled examples per target.
+  learning_curve:
+    train_sizes_per_class: [5, 10, 25, 50, 100, 250]
+    n_repeats: 5            # different subsamples per size, for error bars
+
+  qc:
+    min_length: 50
+    max_length: 1000        # also keeps us inside ESM-2's 1024-token window
+    ambiguous_residues: "XBZJUO"
+    max_ambiguous_frac: 0.0 # drop any sequence containing an ambiguous residue
+    drop_multi_family: true # a sequence annotated with 2+ of our families is
+                            # removed, so the label is genuinely single-class
+
+  esm:
+    model_name: facebook/esm2_t12_35M_UR50D
+    batch_size: 16
+    max_tokens: 1024
+    embedding_cache: data/cache/esm2_embeddings.npz
+
+  kmer_baseline:
+    k: 3                    # 3-mers over the 20 amino acids -> 8000 features
+    use_tfidf: true
+    max_features: 8000
+
+  mlp:
+    hidden_sizes: [256, 64]
+    dropout: 0.3
+    lr: 0.001
+    weight_decay: 0.0001
+    max_epochs: 200
+    batch_size: 64
+    early_stopping_patience: 20
+
+  split:
+    test_size: 0.2
+    val_size: 0.15          # fraction of the remaining train pool
+
+# ---------------------------------------------------------------------------
+# Task 2: genomic regulatory-site (splice-junction) classification
+# ---------------------------------------------------------------------------
+genomic:
+  dataset: splice_junction   # UCI "Molecular Biology (Splice-junction Gene Sequences)"
+  # Binary framing: a 60 bp window either contains a splice junction at its
+  # centre (EI donor or IE acceptor) or does not (N).
+  positive_classes: [EI, IE]
+  negative_classes: [N]
+  sequence_length: 60
+
+  qc:
+    allowed_bases: "ACGT"
+    ambiguous_bases: "DNSR"  # the UCI file uses D/N/S/R for uncertain positions
+    drop_ambiguous: true
+    deduplicate: true
+
+  cnn:
+    conv_blocks:
+      - {out_channels: 64, kernel_size: 9}
+      - {out_channels: 128, kernel_size: 5}
+    pool_size: 2
+    dropout: 0.4
+    dense_units: 64
+    lr: 0.001
+    weight_decay: 0.00001
+    max_epochs: 100
+    batch_size: 64
+    early_stopping_patience: 12
+    rebalance: class_weights   # class_weights | weighted_sampler
+
+  kmer_arm:
+    k: 4                       # 4-mers over ACGT -> 256 features
+    model: gradient_boosting   # comparison arm
+
+  cv:
+    n_splits: 5
+    inner_val_size: 0.15       # carved out of each training fold for early stopping
+
+# ---------------------------------------------------------------------------
+# Dimensionality reduction (figures only, never fed to a classifier)
+# ---------------------------------------------------------------------------
+dimreduce:
+  pca_components: 2
+  umap:
+    n_neighbors: 15
+    min_dist: 0.1
+    n_components: 2
+    metric: euclidean
+
+pdb:
+  entry_id: "1UBQ"             # ubiquitin, 76 residues, 1.8 A X-ray

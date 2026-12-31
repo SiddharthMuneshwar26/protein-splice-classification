@@ -1,0 +1,50 @@
+# protein-splice-classification -- pinned dependencies
+#
+# Python 3.12.10 (Windows 11). Developed and run on an RTX 5080 Laptop GPU
+# (compute capability 12.0 / sm_120), which needs a CUDA 12.8 PyTorch build:
+# the default PyPI torch wheel does not ship sm_120 kernels. Install torch
+# first, from the CUDA index, then the rest:
+#
+#   python -m venv .venv
+#   .\.venv\Scripts\Activate.ps1
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+#   pip install -r requirements.txt
+#
+# CPU-only is fine too -- ESM-2 35M is small. Drop the index-url line and
+# install plain `torch==2.11.0`. Everything in this repo falls back to CPU
+# automatically (see src/config.get_device).
+
+# --- deep learning ---
+torch==2.11.0
+transformers==5.27.1
+tokenizers==0.23.3
+safetensors==0.8.0
+
+# --- bioinformatics ---
+biopython==1.89
+
+# --- classical ML / stats ---
+scikit-learn==1.10.0
+statsmodels==0.15.0
+scipy==1.18.1
+numpy==2.5.5
+pandas==3.1.2
+patsy==1.0.3
+joblib==1.6.0
+threadpoolctl==3.8.0
+
+# --- dimensionality reduction ---
+umap-learn==0.6.1
+pynndescent==0.8.2
+numba==0.68.1
+llvmlite==0.50.0
+
+# --- plotting ---
+matplotlib==3.11.2
+seaborn==0.13.2
+logomaker==0.8.7
+
+# --- config / testing ---
+PyYAML==6.0.5
+pytest==9.2.0
+filelock==4.6.1

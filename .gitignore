@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Model weights and checkpoints
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Hugging Face cache
+.hf_cache/
+.cache/huggingface/
+
+# Data: full downloads are not committed (see data/README.md to reproduce)
+data/raw/
+data/processed/
+data/cache/
+*.fasta
+*.fastq
+*.gz
+*.npy
+*.npz
+
+# Small fixtures used by the offline test suite are committed
+!data/sample/
+!data/sample/**
+
+# Reports: figures and tables are committed; logs are not.
+# Git cannot filter by size: keep any artifact over 50 MB out by path here.
+reports/**/*.log
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets.*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
