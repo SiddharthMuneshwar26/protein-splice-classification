@@ -1,0 +1,56 @@
+name: tests
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  offline-tests:
+    name: pytest (offline, CPU)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      # CPU-only torch. The project pins a CUDA 12.8 build for the dev machine
+      # (RTX 5080, sm_120), which has no place on a CI runner with no GPU --
+      # and the CPU wheel is a fraction of the download.
+      - name: Install CPU PyTorch
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Install remaining dependencies
+        run: pip install -r requirements.txt
+
+      - name: Show environment
+        run: |
+          python --version
+          python -c "import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())"
+
+      # The suite must pass with no network access and no model download: the
+      # ESM-2 wrapper is mocked and every test reads data/sample/, which is
+      # committed. Pointing the HF cache at a read-only path and disabling
+      # network transfers makes an accidental download fail loudly here rather
+      # than silently working on a developer machine and breaking in CI.
+      - name: Run tests
+        env:
+          HF_HUB_OFFLINE: "1"
+          TRANSFORMERS_OFFLINE: "1"
+          PYTHONWARNINGS: ignore
+        run: pytest tests -v --tb=short
+
+      - name: Verify sample fixtures are present
+        run: |
+          test -d data/sample/proteins
+          test -f data/sample/genomic/splice_sample.data
+          test -f data/sample/reads/sample_reads.fastq
+          echo "fixtures OK"
